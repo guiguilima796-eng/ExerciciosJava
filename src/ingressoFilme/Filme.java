@@ -1,4 +1,4 @@
-package IngressoFilme;
+package ingressoFilme;
 
 public class Filme {
     private String nomeDoFilme;
@@ -14,6 +14,9 @@ public class Filme {
     }
 
     public void setNomeDoFilme(String nomeDoFilme) {
+        if (nomeDoFilme == null || nomeDoFilme.isBlank()) {
+            throw new IllegalArgumentException("Nome do filme não pode ser vazio.");
+        }
         this.nomeDoFilme = nomeDoFilme;
     }
 

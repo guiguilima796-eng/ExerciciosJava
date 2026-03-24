@@ -1,17 +1,20 @@
-package IngressoFilme;
+package ingressoFilme;
 
 public class Ingresso {
 
     private double valor;
-    private Filme filme;
+    protected Filme filme;
+
+    public Ingresso() {
+    }
 
     public Ingresso(double valor, Filme filme) {
         this.valor = valor;
         this.filme = filme;
     }
 
-    public String getFilme() {
-        return filme.getNomeDoFilme();
+    public Filme getFilme() {
+        return filme; // retorna o objeto completo
     }
 
     public void setFilme(Filme filme) {
@@ -23,6 +26,9 @@ public class Ingresso {
     }
 
     public void setValor(double valor) {
+        if (valor < 0) {
+            throw new IllegalArgumentException("Valor do ingresso não pode ser negativo.");
+        }
         this.valor = valor;
     }
 
@@ -30,6 +36,8 @@ public class Ingresso {
     public String toString() {
         return "Ingresso{" +
                 "valor=" + valor +
+                ", filme=" + filme.getNomeDoFilme() +
+                ", exibicao=" + filme.getDubladoOuLegendado() +
                 '}';
     }
 }

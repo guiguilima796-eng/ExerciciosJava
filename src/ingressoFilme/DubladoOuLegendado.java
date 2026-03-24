@@ -1,4 +1,4 @@
-package IngressoFilme;
+package ingressoFilme;
 
 public enum DubladoOuLegendado {
     DUBLADO,LEGENDADO;
